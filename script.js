@@ -62,30 +62,42 @@
     });
   }
 
+  function t(key) {
+    return window.InclusivaI18n ? window.InclusivaI18n.t(key) : key;
+  }
+
   function field(id) {
     var el = document.getElementById(id);
-    return el && el.value ? String(el.value).trim() : "";
+    if (!el || !el.value) return "";
+    if (el.tagName === "SELECT") {
+      var opt = el.options[el.selectedIndex];
+      return opt ? String(opt.text).trim() : "";
+    }
+    return String(el.value).trim();
   }
 
   if (contactForm) {
     contactForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var name = field("name");
+      var langName = { pt: "Português", en: "English", es: "Español" };
+      var lang = window.InclusivaI18n ? window.InclusivaI18n.getLang() : "pt";
       var lines = [
-        "Nome: " + name,
-        "Instituição ou empresa: " + (field("org") || "—"),
-        "E-mail: " + field("email"),
-        "Telefone / WhatsApp: " + field("phone"),
-        "Tipo de serviço: " + field("service"),
-        "Data ou prazo: " + (field("event-date") || "—"),
-        "Duração: " + (field("duration") || "—"),
-        "Cidade / UF: " + (field("city") || "—"),
-        "Tema e público: " + (field("topic") || "—"),
+        t("mail.lang") + ": " + (langName[lang] || lang),
+        t("form.name") + ": " + name,
+        t("form.org") + ": " + (field("org") || "—"),
+        t("form.email") + ": " + field("email"),
+        t("form.phone") + ": " + field("phone"),
+        t("form.service") + ": " + field("service"),
+        t("form.date") + ": " + (field("event-date") || "—"),
+        t("form.duration") + ": " + (field("duration") || "—"),
+        t("form.city") + ": " + (field("city") || "—"),
+        t("form.topic") + ": " + (field("topic") || "—"),
         "",
-        "Mensagem:",
+        t("form.message") + ":",
         field("message") || "—"
       ];
-      var subject = encodeURIComponent("Orçamento Inclusiva — " + name);
+      var subject = encodeURIComponent(t("mail.subject") + " — " + name);
       var body = encodeURIComponent(lines.join("\n"));
       window.location.href = "mailto:librasinclus@gmail.com?subject=" + subject + "&body=" + body;
     });

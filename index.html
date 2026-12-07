@@ -3,34 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Inclusiva - Processos e Treinamentos. Tradução e interpretação em Libras para instituições e empresas. Atuação desde 1995, certificação PROLIBRAS 2006 e pós-graduação em TILS, 2026.">
+  <style>html.i18n-wait body{opacity:0}</style>
+  <script>
+  (function () {
+    var lang = null;
+    try { lang = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (lang !== "pt" && lang !== "en" && lang !== "es") {
+      try { lang = localStorage.getItem("inclusiva-lang"); } catch (e2) {}
+    }
+    if (lang !== "pt" && lang !== "en" && lang !== "es") {
+      var n = (navigator.language || "").toLowerCase();
+      if (n.indexOf("en") === 0) lang = "en";
+      else if (n.indexOf("es") === 0) lang = "es";
+      else lang = "pt";
+    }
+    if (lang === "en" || lang === "es") document.documentElement.classList.add("i18n-wait");
+  })();
+  </script>
+  <noscript><style>html.i18n-wait body{opacity:1 !important}</style></noscript>
+  <meta name="description" content="Inclusiva - Processos e Treinamentos. Tradução e interpretação em Libras para instituições e empresas. Atuação desde 1995, certificação PROLIBRAS 2006 e pós-graduação em TILS, 2026." data-i18n-content="meta.description">
   <meta name="theme-color" content="#0d1117">
-  <title>Inclusiva - Processos e Treinamentos | Tradução e interpretação em Libras</title>
+  <title data-i18n="meta.title">Inclusiva - Processos e Treinamentos | Tradução e interpretação em Libras</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,560;9..144,680&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+  <a class="skip-link" href="#conteudo" data-i18n="skip">Ir para o conteúdo principal</a>
 
   <header class="site-header" role="banner">
     <div class="container header-inner">
-      <a class="brand" href="#inicio" aria-label="Inclusiva - Processos e Treinamentos, início">
+      <a class="brand" href="#inicio" data-i18n-aria="brand.aria" aria-label="Inclusiva - Processos e Treinamentos, início">
         <strong>Inclusiva</strong>
         <span>Processos e Treinamentos</span>
       </a>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-principal">Menu</button>
-      <nav id="menu-principal" class="main-nav" aria-label="Principal">
-        <ul>
-          <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#segmentos">Segmentos</a></li>
-          <li><a href="#como-funciona">Contratação</a></li>
-          <li><a href="#qualificacao">Responsável</a></li>
-          <li><a href="#clientes">Clientes</a></li>
-          <li><a href="#contato">Contato</a></li>
-        </ul>
-      </nav>
+      <div class="header-end">
+        <nav class="lang-switch" data-i18n-aria="lang.group" aria-label="Idioma">
+          <a href="?lang=pt" data-set-lang="pt" hreflang="pt-BR" lang="pt-BR" aria-current="true">PT</a>
+          <a href="?lang=en" data-set-lang="en" hreflang="en" lang="en">EN</a>
+          <a href="?lang=es" data-set-lang="es" hreflang="es" lang="es">ES</a>
+        </nav>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-principal" data-i18n="nav.menu">Menu</button>
+        <nav id="menu-principal" class="main-nav" data-i18n-aria="nav.aria" aria-label="Principal">
+          <ul>
+            <li><a href="#servicos" data-i18n="nav.services">Serviços</a></li>
+            <li><a href="#segmentos" data-i18n="nav.segments">Segmentos</a></li>
+            <li><a href="#como-funciona" data-i18n="nav.hiring">Contratação</a></li>
+            <li><a href="#qualificacao" data-i18n="nav.lead">Responsável</a></li>
+            <li><a href="#clientes" data-i18n="nav.clients">Clientes</a></li>
+            <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -39,28 +64,28 @@
       <div class="container hero-grid reveal">
         <div class="hero-copy">
           <p class="hero-kicker">Inclusiva — Processos e Treinamentos</p>
-          <h1>Tradução e interpretação em Libras para instituições e empresas</h1>
-          <p class="lead">Interpretação presencial e remota, janela de Libras em vídeo e preparação de conteúdo. Atuação desde 1995 para universidades, câmaras, prefeituras, tribunais, entidades de classe e empresas em todo o Brasil.</p>
-          <ul class="hero-badges" aria-label="Credenciais para contratação">
-            <li>Desde 1995</li>
-            <li>Certificação PROLIBRAS 2006</li>
-            <li>Pós-graduação em TILS, 2026</li>
+          <h1 data-i18n="hero.title">Tradução e interpretação em Libras para instituições e empresas</h1>
+          <p class="lead" data-i18n="hero.lead">Interpretação presencial e remota, janela de Libras em vídeo e preparação de conteúdo. Atuação desde 1995 para universidades, câmaras, prefeituras, tribunais, entidades de classe e empresas em todo o Brasil.</p>
+          <ul class="hero-badges" data-i18n-aria="hero.badges.aria" aria-label="Credenciais para contratação">
+            <li data-i18n="hero.badge.since">Desde 1995</li>
+            <li data-i18n="hero.badge.prolibras">Certificação PROLIBRAS 2006</li>
+            <li data-i18n="hero.badge.tils">Pós-graduação em TILS, 2026</li>
           </ul>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="https://wa.me/5511979631676?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento%20de%20tradu%C3%A7%C3%A3o%20ou%20interpreta%C3%A7%C3%A3o%20em%20Libras.">Pedir orçamento pelo WhatsApp</a>
-            <a class="text-link" href="#como-funciona">Ver como funciona a contratação</a>
+            <a class="btn btn-primary" data-i18n="hero.cta" data-wa-text="wa.quote" href="https://wa.me/5511979631676?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento%20de%20tradu%C3%A7%C3%A3o%20ou%20interpreta%C3%A7%C3%A3o%20em%20Libras.">Pedir orçamento pelo WhatsApp</a>
+            <a class="text-link" href="#como-funciona" data-i18n="hero.how">Ver como funciona a contratação</a>
           </div>
         </div>
         <figure class="hero-figure">
-          <img src="interprete-estudio.jpg" width="864" height="1152" alt="Imagem ilustrativa de uma intérprete em estúdio, com as mãos em posição de sinalização em Libras">
-          <figcaption>Estúdio — janela de Libras para vídeos e campanhas.</figcaption>
+          <img src="interprete-estudio.jpg" width="864" height="1152" alt="Imagem ilustrativa de uma intérprete em estúdio, com as mãos em posição de sinalização em Libras" data-i18n-alt="hero.img.alt">
+          <figcaption data-i18n="hero.img.caption">Estúdio — janela de Libras para vídeos e campanhas.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="clients-strip" aria-label="Instituições atendidas">
+    <section class="clients-strip" data-i18n-aria="strip.aria" aria-label="Instituições atendidas">
       <div class="container">
-        <p class="strip-label">Já atendemos</p>
+        <p class="strip-label" data-i18n="strip.label">Já atendemos</p>
         <ul class="strip-list">
           <li>UNIFEI</li>
           <li>Câmara de Palhoça</li>
@@ -76,54 +101,54 @@
       </div>
     </section>
 
-    <section class="work-gallery" aria-label="Contextos de atuação">
+    <section class="work-gallery" data-i18n-aria="gallery.aria" aria-label="Contextos de atuação">
       <div class="container reveal">
         <div class="gallery-head">
-          <h2 class="section-title">Onde a interpretação acontece</h2>
-          <p class="section-intro">Plenário, transmissão remota e sala de treinamento pedem preparos diferentes. As fotos abaixo ilustram esses contextos de trabalho.</p>
+          <h2 class="section-title" data-i18n="gallery.title">Onde a interpretação acontece</h2>
+          <p class="section-intro" data-i18n="gallery.intro">Plenário, transmissão remota e sala de treinamento pedem preparos diferentes. As fotos abaixo ilustram esses contextos de trabalho.</p>
         </div>
         <div class="gallery-grid">
           <figure>
-            <img src="interprete-evento.jpg" width="1280" height="720" alt="Imagem ilustrativa de interpretação em Libras em um plenário, com a bandeira do Brasil ao fundo">
-            <figcaption>Plenárias, sessões e eventos institucionais</figcaption>
+            <img src="interprete-evento.jpg" width="1280" height="720" alt="Imagem ilustrativa de interpretação em Libras em um plenário, com a bandeira do Brasil ao fundo" data-i18n-alt="gallery.1.alt">
+            <figcaption data-i18n="gallery.1.cap">Plenárias, sessões e eventos institucionais</figcaption>
           </figure>
           <figure>
-            <img src="interprete-remoto.jpg" width="1152" height="864" alt="Imagem ilustrativa de interpretação remota em Libras, diante de um computador e luz de estúdio">
-            <figcaption>Lives, reuniões e webinars</figcaption>
+            <img src="interprete-remoto.jpg" width="1152" height="864" alt="Imagem ilustrativa de interpretação remota em Libras, diante de um computador e luz de estúdio" data-i18n-alt="gallery.2.alt">
+            <figcaption data-i18n="gallery.2.cap">Lives, reuniões e webinars</figcaption>
           </figure>
           <figure>
-            <img src="interprete-treinamento.jpg" width="1280" height="720" alt="Imagem ilustrativa de interpretação em Libras durante um treinamento corporativo">
-            <figcaption>Treinamentos e rotinas de equipe</figcaption>
+            <img src="interprete-treinamento.jpg" width="1280" height="720" alt="Imagem ilustrativa de interpretação em Libras durante um treinamento corporativo" data-i18n-alt="gallery.3.alt">
+            <figcaption data-i18n="gallery.3.cap">Treinamentos e rotinas de equipe</figcaption>
           </figure>
         </div>
-        <p class="gallery-note">Fotografias ilustrativas da atuação em interpretação de Português para Libras. Não retratam a equipe da Inclusiva.</p>
+        <p class="gallery-note" data-i18n="gallery.note">Fotografias ilustrativas da atuação em interpretação de Português para Libras. Não retratam a equipe da Inclusiva.</p>
       </div>
     </section>
 
     <section id="servicos">
       <div class="container reveal">
-        <h2 class="section-title">Serviços</h2>
-        <p class="section-intro">Cada trabalho é dimensionado pelo tema, pelo público e pelo prazo.</p>
+        <h2 class="section-title" data-i18n="services.title">Serviços</h2>
+        <p class="section-intro" data-i18n="services.intro">Cada trabalho é dimensionado pelo tema, pelo público e pelo prazo.</p>
         <div class="cards">
           <article class="card">
-            <h3>Interpretação presencial</h3>
-            <p>Plenárias, aulas, palestras, audiências, congressos e treinamentos. O conteúdo é estudado antes do evento.</p>
+            <h3 data-i18n="svc.1.t">Interpretação presencial</h3>
+            <p data-i18n="svc.1.p">Plenárias, aulas, palestras, audiências, congressos e treinamentos. O conteúdo é estudado antes do evento.</p>
           </article>
           <article class="card">
-            <h3>Interpretação remota</h3>
-            <p>Lives, webinars e reuniões online, a partir de estúdio ou ponto de transmissão, com teste de conexão antes do evento.</p>
+            <h3 data-i18n="svc.2.t">Interpretação remota</h3>
+            <p data-i18n="svc.2.p">Lives, webinars e reuniões online, a partir de estúdio ou ponto de transmissão, com teste de conexão antes do evento.</p>
           </article>
           <article class="card">
-            <h3>Tradução audiovisual</h3>
-            <p>Janela de Libras para vídeos institucionais, videoaulas, campanhas e conteúdos que ficam no ar.</p>
+            <h3 data-i18n="svc.3.t">Tradução audiovisual</h3>
+            <p data-i18n="svc.3.p">Janela de Libras para vídeos institucionais, videoaulas, campanhas e conteúdos que ficam no ar.</p>
           </article>
           <article class="card">
-            <h3>Tradução Inglês–Libras</h3>
-            <p>Conteúdos internacionais e eventos bilíngues.</p>
+            <h3 data-i18n="svc.4.t">Tradução Inglês–Libras</h3>
+            <p data-i18n="svc.4.p">Conteúdos internacionais e eventos bilíngues.</p>
           </article>
           <article class="card">
-            <h3>Consultoria em acessibilidade comunicacional</h3>
-            <p>Orientação sobre formato, materiais, prazos e revezamento de intérpretes para que o evento ou o vídeo seja acessível ao público surdo.</p>
+            <h3 data-i18n="svc.5.t">Consultoria em acessibilidade comunicacional</h3>
+            <p data-i18n="svc.5.p">Orientação sobre formato, materiais, prazos e revezamento de intérpretes para que o evento ou o vídeo seja acessível ao público surdo.</p>
           </article>
         </div>
       </div>
@@ -131,27 +156,27 @@
 
     <section id="segmentos" class="section-alt">
       <div class="container reveal">
-        <h2 class="section-title">Para quem trabalhamos</h2>
+        <h2 class="section-title" data-i18n="seg.title">Para quem trabalhamos</h2>
         <div class="cards">
           <article class="card">
-            <h3>Poder público</h3>
-            <p>Câmaras, prefeituras, tribunais e conselhos. Sessões, audiências, eventos e comunicação institucional.</p>
+            <h3 data-i18n="seg.1.t">Poder público</h3>
+            <p data-i18n="seg.1.p">Câmaras, prefeituras, tribunais e conselhos. Sessões, audiências, eventos e comunicação institucional.</p>
           </article>
           <article class="card">
-            <h3>Educação</h3>
-            <p>Universidades, congressos e lives acadêmicas.</p>
+            <h3 data-i18n="seg.2.t">Educação</h3>
+            <p data-i18n="seg.2.p">Universidades, congressos e lives acadêmicas.</p>
           </article>
           <article class="card">
-            <h3>Entidades de classe</h3>
-            <p>OAB e associações. Eventos, cursos e assembleias.</p>
+            <h3 data-i18n="seg.3.t">Entidades de classe</h3>
+            <p data-i18n="seg.3.p">OAB e associações. Eventos, cursos e assembleias.</p>
           </article>
           <article class="card">
-            <h3>Empresas</h3>
-            <p>Treinamentos, reuniões, lives, campanhas e programas de inclusão.</p>
+            <h3 data-i18n="seg.4.t">Empresas</h3>
+            <p data-i18n="seg.4.p">Treinamentos, reuniões, lives, campanhas e programas de inclusão.</p>
           </article>
           <article class="card">
-            <h3>Cultura e eventos</h3>
-            <p>Feiras, espetáculos e vivências com acessibilidade em Libras.</p>
+            <h3 data-i18n="seg.5.t">Cultura e eventos</h3>
+            <p data-i18n="seg.5.p">Feiras, espetáculos e vivências com acessibilidade em Libras.</p>
           </article>
         </div>
       </div>
@@ -159,18 +184,18 @@
 
     <section id="formatos">
       <div class="container reveal">
-        <h2 class="section-title">Dois trabalhos, dois prazos</h2>
-        <p class="section-intro">Interpretação e tradução são contratadas de formas diferentes. Separar os dois evita escopo incompleto e entrega fora do que o público surdo precisa.</p>
+        <h2 class="section-title" data-i18n="fmt.title">Dois trabalhos, dois prazos</h2>
+        <p class="section-intro" data-i18n="fmt.intro">Interpretação e tradução são contratadas de formas diferentes. Separar os dois evita escopo incompleto e entrega fora do que o público surdo precisa.</p>
         <div class="format-grid">
           <article class="format-card">
-            <p class="format-kicker">Ao vivo</p>
-            <h3>Interpretação</h3>
-            <p>Da fala para a Libras, em tempo real, no presencial ou no remoto. Antes do evento, pedimos tema, roteiro, nomes e a dinâmica da programação. Em atividades longas, os intérpretes se revezam para manter a qualidade do sinal.</p>
+            <p class="format-kicker" data-i18n="fmt.live.k">Ao vivo</p>
+            <h3 data-i18n="fmt.live.t">Interpretação</h3>
+            <p data-i18n="fmt.live.p">Da fala para a Libras, em tempo real, no presencial ou no remoto. Antes do evento, pedimos tema, roteiro, nomes e a dinâmica da programação. Em atividades longas, os intérpretes se revezam para manter a qualidade do sinal.</p>
           </article>
           <article class="format-card">
-            <p class="format-kicker">Gravado</p>
-            <h3>Tradução</h3>
-            <p>Trabalha com vídeo, áudio ou texto já produzido. Inclui pesquisa, gravação da janela de Libras e revisão antes da entrega, em vídeo editado ou em versão para inserção.</p>
+            <p class="format-kicker" data-i18n="fmt.rec.k">Gravado</p>
+            <h3 data-i18n="fmt.rec.t">Tradução</h3>
+            <p data-i18n="fmt.rec.p">Trabalha com vídeo, áudio ou texto já produzido. Inclui pesquisa, gravação da janela de Libras e revisão antes da entrega, em vídeo editado ou em versão para inserção.</p>
           </article>
         </div>
       </div>
@@ -178,27 +203,27 @@
 
     <section id="como-funciona" class="section-alt">
       <div class="container reveal">
-        <h2 class="section-title">Como a contratação funciona</h2>
+        <h2 class="section-title" data-i18n="steps.title">Como a contratação funciona</h2>
         <ol class="steps">
           <li>
-            <h3>Briefing</h3>
-            <p>Você informa data, duração, tema, público, plataforma e o material disponível.</p>
+            <h3 data-i18n="st.1.t">Briefing</h3>
+            <p data-i18n="st.1.p">Você informa data, duração, tema, público, plataforma e o material disponível.</p>
           </li>
           <li>
-            <h3>Orçamento</h3>
-            <p>Retornamos com a equipe, o formato e o valor.</p>
+            <h3 data-i18n="st.2.t">Orçamento</h3>
+            <p data-i18n="st.2.p">Retornamos com a equipe, o formato e o valor.</p>
           </li>
           <li>
-            <h3>Preparação</h3>
-            <p>Estudamos o material e a terminologia e alinhamos o formato.</p>
+            <h3 data-i18n="st.3.t">Preparação</h3>
+            <p data-i18n="st.3.p">Estudamos o material e a terminologia e alinhamos o formato.</p>
           </li>
           <li>
-            <h3>Atuação</h3>
-            <p>Interpretação ao vivo ou gravação da janela de Libras, com revezamento quando necessário.</p>
+            <h3 data-i18n="st.4.t">Atuação</h3>
+            <p data-i18n="st.4.p">Interpretação ao vivo ou gravação da janela de Libras, com revezamento quando necessário.</p>
           </li>
           <li>
-            <h3>Entrega</h3>
-            <p>O evento acessível no dia combinado, ou o vídeo pronto para publicar.</p>
+            <h3 data-i18n="st.5.t">Entrega</h3>
+            <p data-i18n="st.5.p">O evento acessível no dia combinado, ou o vídeo pronto para publicar.</p>
           </li>
         </ol>
       </div>
@@ -206,33 +231,33 @@
 
     <section id="qualificacao">
       <div class="container reveal">
-        <h2 class="section-title">Responsável técnica</h2>
-        <p class="section-intro">Noemi Provvidenti atua com tradução e interpretação em Libras desde 1995. É certificada pelo PROLIBRAS (MEC/INEP-UFSC, 2006) e tem pós-graduação em Tradução e Interpretação de Libras (TILS) pela Faculdade Metropolitana, 2026.</p>
-        <div class="timeline" aria-label="Trajetória profissional">
+        <h2 class="section-title" data-i18n="lead.title">Responsável técnica</h2>
+        <p class="section-intro" data-i18n="lead.intro">Noemi Provvidenti atua com tradução e interpretação em Libras desde 1995. É certificada pelo PROLIBRAS (MEC/INEP-UFSC, 2006) e tem pós-graduação em Tradução e Interpretação de Libras (TILS) pela Faculdade Metropolitana, 2026.</p>
+        <div class="timeline" data-i18n-aria="tl.aria" aria-label="Trajetória profissional">
           <article class="timeline-item">
             <time datetime="1995">1995</time>
-            <h3>Início da atuação</h3>
-            <p>Início da atuação em tradução e interpretação em Libras.</p>
+            <h3 data-i18n="tl.1.t">Início da atuação</h3>
+            <p data-i18n="tl.1.p">Início da atuação em tradução e interpretação em Libras.</p>
           </article>
           <article class="timeline-item">
             <time datetime="1998">1998</time>
-            <h3>Acessibilidade ampliada</h3>
-            <p>Interpretação para pessoa com deficiência visual e auditiva.</p>
+            <h3 data-i18n="tl.2.t">Acessibilidade ampliada</h3>
+            <p data-i18n="tl.2.p">Interpretação para pessoa com deficiência visual e auditiva.</p>
           </article>
           <article class="timeline-item">
             <time datetime="2006">2006</time>
-            <h3>Certificação PROLIBRAS</h3>
-            <p>Exame nacional do MEC/INEP-UFSC, com proficiência em tradução e interpretação de Libras.</p>
+            <h3 data-i18n="tl.3.t">Certificação PROLIBRAS</h3>
+            <p data-i18n="tl.3.p">Exame nacional do MEC/INEP-UFSC, com proficiência em tradução e interpretação de Libras.</p>
           </article>
           <article class="timeline-item">
-            <time datetime="2006">2006 até hoje</time>
-            <h3>Instituições e empresas</h3>
-            <p>Atendimento a universidades, câmaras, prefeituras, OAB, tribunais, feiras e empresas.</p>
+            <time datetime="2006" data-i18n="tl.4.time">2006 até hoje</time>
+            <h3 data-i18n="tl.4.t">Instituições e empresas</h3>
+            <p data-i18n="tl.4.p">Atendimento a universidades, câmaras, prefeituras, OAB, tribunais, feiras e empresas.</p>
           </article>
           <article class="timeline-item">
             <time datetime="2026">2026</time>
-            <h3>Pós-graduação em TILS</h3>
-            <p>Tradução e Interpretação de Libras — Faculdade Metropolitana.</p>
+            <h3 data-i18n="tl.5.t">Pós-graduação em TILS</h3>
+            <p data-i18n="tl.5.p">Tradução e Interpretação de Libras — Faculdade Metropolitana.</p>
           </article>
         </div>
       </div>
@@ -240,82 +265,82 @@
 
     <section id="clientes" class="section-alt">
       <div class="container reveal">
-        <h2 class="section-title">Clientes e trabalhos</h2>
+        <h2 class="section-title" data-i18n="clients.title">Clientes e trabalhos</h2>
         <div class="portfolio-grid">
           <article class="portfolio-card featured">
-            <span class="portfolio-tag">Educação</span>
+            <span class="portfolio-tag" data-i18n="tag.edu">Educação</span>
             <h3>UNIFEI, Itajubá</h3>
-            <p>Interpretação em eventos acadêmicos e institucionais.</p>
+            <p data-i18n="port.unifei">Interpretação em eventos acadêmicos e institucionais.</p>
           </article>
           <article class="portfolio-card featured">
-            <span class="portfolio-tag">Público</span>
+            <span class="portfolio-tag" data-i18n="tag.pub">Público</span>
             <h3>Câmara Municipal de Palhoça</h3>
-            <p>Sessões e eventos com Libras.</p>
+            <p data-i18n="port.palhoca">Sessões e eventos com Libras.</p>
           </article>
           <article class="portfolio-card featured">
-            <span class="portfolio-tag">Público</span>
+            <span class="portfolio-tag" data-i18n="tag.pub">Público</span>
             <h3>Câmara Municipal de Itajubá</h3>
-            <p>Plenárias e atividades legislativas.</p>
+            <p data-i18n="port.itajuba">Plenárias e atividades legislativas.</p>
           </article>
           <article class="portfolio-card featured">
-            <span class="portfolio-tag">Público</span>
+            <span class="portfolio-tag" data-i18n="tag.pub">Público</span>
             <h3>Prefeitura de Ribeirão Pires</h3>
-            <p>Eventos e comunicação da gestão municipal.</p>
+            <p data-i18n="port.ribeirao">Eventos e comunicação da gestão municipal.</p>
           </article>
           <article class="portfolio-card featured">
-            <span class="portfolio-tag">Público</span>
+            <span class="portfolio-tag" data-i18n="tag.pub">Público</span>
             <h3>Prefeitura de Osasco</h3>
-            <p>Ações institucionais e eventos.</p>
+            <p data-i18n="port.osasco">Ações institucionais e eventos.</p>
           </article>
           <article class="portfolio-card featured">
-            <span class="portfolio-tag">Jurídico</span>
+            <span class="portfolio-tag" data-i18n="tag.legal">Jurídico</span>
             <h3>OAB Santa Catarina</h3>
-            <p>Eventos e atividades da Ordem.</p>
+            <p data-i18n="port.oab">Eventos e atividades da Ordem.</p>
           </article>
           <article class="portfolio-card">
-            <span class="portfolio-tag">Público</span>
+            <span class="portfolio-tag" data-i18n="tag.pub">Público</span>
             <h3>TRT 2ª Região</h3>
-            <p>Interpretação em ambiente jurídico.</p>
+            <p data-i18n="port.trt">Interpretação em ambiente jurídico.</p>
           </article>
           <article class="portfolio-card">
-            <span class="portfolio-tag">Público</span>
+            <span class="portfolio-tag" data-i18n="tag.pub">Público</span>
             <h3>Tribunal de Contas do Estado de SP</h3>
-            <p>Eventos institucionais.</p>
+            <p data-i18n="port.tce">Eventos institucionais.</p>
           </article>
           <article class="portfolio-card">
-            <span class="portfolio-tag">Empresarial</span>
+            <span class="portfolio-tag" data-i18n="tag.biz">Empresarial</span>
             <h3>Sebrae</h3>
-            <p>Treinamentos, palestras e capacitações.</p>
+            <p data-i18n="port.sebrae">Treinamentos, palestras e capacitações.</p>
           </article>
           <article class="portfolio-card">
-            <span class="portfolio-tag">Financeiro</span>
+            <span class="portfolio-tag" data-i18n="tag.fin">Financeiro</span>
             <h3>Banco BV · Leandro Karnal</h3>
-            <p>Eventos corporativos e programas de inclusão.</p>
+            <p data-i18n="port.bv">Eventos corporativos e programas de inclusão.</p>
           </article>
           <article class="portfolio-card">
-            <span class="portfolio-tag">Educação</span>
+            <span class="portfolio-tag" data-i18n="tag.edu">Educação</span>
             <h3>Summit — IA na Educação</h3>
-            <p>Interpretação em evento sobre tecnologia e educação.</p>
+            <p data-i18n="port.summit">Interpretação em evento sobre tecnologia e educação.</p>
           </article>
           <article class="portfolio-card">
-            <span class="portfolio-tag">Cultural</span>
+            <span class="portfolio-tag" data-i18n="tag.cult">Cultural</span>
             <h3>Clube do Pedal — Avenida Paulista às Cegas</h3>
-            <p>Vivência SESC pelos 30 anos do Clube do Pedal.</p>
+            <p data-i18n="port.pedal">Vivência SESC pelos 30 anos do Clube do Pedal.</p>
           </article>
           <article class="portfolio-card">
-            <span class="portfolio-tag">Corporativo</span>
+            <span class="portfolio-tag" data-i18n="tag.corp">Corporativo</span>
             <h3>Consultoria Eleve &amp; BV Financeira</h3>
             <p>Estratégia Pessoal — Conectando e Raízes com Elas.</p>
           </article>
           <article class="portfolio-card">
-            <span class="portfolio-tag">Cultural</span>
+            <span class="portfolio-tag" data-i18n="tag.cult">Cultural</span>
             <h3>Cartas à Memória</h3>
-            <p>Arte com acessibilidade em Libras.</p>
+            <p data-i18n="port.cartas">Arte com acessibilidade em Libras.</p>
           </article>
           <article class="portfolio-card">
-            <span class="portfolio-tag">Eventos</span>
+            <span class="portfolio-tag" data-i18n="tag.evt">Eventos</span>
             <h3>EXPOPRINT Latin America</h3>
-            <p>Feira internacional do setor gráfico.</p>
+            <p data-i18n="port.expo">Feira internacional do setor gráfico.</p>
           </article>
         </div>
       </div>
@@ -323,141 +348,141 @@
 
     <section id="documentos">
       <div class="container reveal">
-        <h2 class="section-title">Documentos para contratação</h2>
-        <p class="section-intro">Para órgãos públicos e empresas, a documentação é enviada sob solicitação, pelo WhatsApp ou pelo e-mail.</p>
+        <h2 class="section-title" data-i18n="docs.title">Documentos para contratação</h2>
+        <p class="section-intro" data-i18n="docs.intro">Para órgãos públicos e empresas, a documentação é enviada sob solicitação, pelo WhatsApp ou pelo e-mail.</p>
         <ul class="plain-list">
-          <li>Razão social e CNPJ</li>
-          <li>Atestados de capacidade técnica</li>
-          <li>Certificação PROLIBRAS</li>
-          <li>Certidões e declarações</li>
+          <li data-i18n="docs.1">Razão social e CNPJ</li>
+          <li data-i18n="docs.2">Atestados de capacidade técnica</li>
+          <li data-i18n="docs.3">Certificação PROLIBRAS</li>
+          <li data-i18n="docs.4">Certidões e declarações</li>
         </ul>
       </div>
     </section>
 
     <section id="direito" class="section-alt">
       <div class="container reveal">
-        <h2 class="section-title">Acessibilidade em Libras é um direito</h2>
-        <p class="section-intro">A Lei Brasileira de Inclusão (Lei 13.146/2015) e o Decreto 5.626/2005 tratam do acesso à informação e à comunicação em Libras. Contratar interpretação e tradução qualificadas é o meio de a mensagem chegar ao público surdo com precisão.</p>
+        <h2 class="section-title" data-i18n="law.title">Acessibilidade em Libras é um direito</h2>
+        <p class="section-intro" data-i18n="law.text">A Lei Brasileira de Inclusão (Lei 13.146/2015) e o Decreto 5.626/2005 tratam do acesso à informação e à comunicação em Libras. Contratar interpretação e tradução qualificadas é o meio de a mensagem chegar ao público surdo com precisão.</p>
       </div>
     </section>
 
     <section id="registros">
       <div class="container reveal">
-        <h2 class="section-title">Registros do trabalho</h2>
-        <p class="section-intro">Imagens e registros da atuação ficam no Instagram <a href="https://www.instagram.com/inclusiva_treinamento" target="_blank" rel="noopener noreferrer">@inclusiva_treinamento</a>.</p>
+        <h2 class="section-title" data-i18n="records.title">Registros do trabalho</h2>
+        <p class="section-intro"><span data-i18n="records.intro">Imagens e registros da atuação ficam no Instagram</span> <a href="https://www.instagram.com/inclusiva_treinamento" target="_blank" rel="noopener noreferrer">@inclusiva_treinamento</a>.</p>
       </div>
     </section>
 
     <section id="contato" class="section-alt">
       <div class="container reveal">
-        <h2 class="section-title">Solicite um orçamento</h2>
-        <p class="section-intro">Quanto mais detalhes, mais rápido o retorno. Se preferir, chame no WhatsApp: <a href="https://wa.me/5511979631676">+55 11 97963-1676</a>.</p>
-        <form id="contact-form" class="contact-form" aria-label="Formulário de orçamento">
+        <h2 class="section-title" data-i18n="contact.title">Solicite um orçamento</h2>
+        <p class="section-intro"><span data-i18n="contact.intro">Quanto mais detalhes, mais rápido o retorno. Se preferir, chame no WhatsApp:</span> <a href="https://wa.me/5511979631676">+55 11 97963-1676</a>.</p>
+        <form id="contact-form" class="contact-form" data-i18n-aria="form.aria" aria-label="Formulário de orçamento">
           <div class="form-grid">
             <div>
-              <label for="name">Nome</label>
+              <label for="name" data-i18n="form.name">Nome</label>
               <input type="text" id="name" name="name" required autocomplete="name">
             </div>
             <div>
-              <label for="org">Instituição ou empresa</label>
+              <label for="org" data-i18n="form.org">Instituição ou empresa</label>
               <input type="text" id="org" name="org" autocomplete="organization">
             </div>
             <div>
-              <label for="email">E-mail</label>
+              <label for="email" data-i18n="form.email">E-mail</label>
               <input type="email" id="email" name="email" required autocomplete="email">
             </div>
             <div>
-              <label for="phone">Telefone / WhatsApp</label>
+              <label for="phone" data-i18n="form.phone">Telefone / WhatsApp</label>
               <input type="tel" id="phone" name="phone" required autocomplete="tel">
             </div>
             <div>
-              <label for="service">Tipo de serviço</label>
+              <label for="service" data-i18n="form.service">Tipo de serviço</label>
               <select id="service" name="service">
-                <option>Interpretação presencial</option>
-                <option>Interpretação remota</option>
-                <option>Tradução audiovisual (janela de Libras)</option>
-                <option>Inglês–Libras</option>
-                <option>Consultoria</option>
-                <option>Ainda não sei</option>
+                <option value="presencial" data-i18n="form.svc.presencial">Interpretação presencial</option>
+                <option value="remoto" data-i18n="form.svc.remoto">Interpretação remota</option>
+                <option value="audiovisual" data-i18n="form.svc.av">Tradução audiovisual (janela de Libras)</option>
+                <option value="ingles" data-i18n="form.svc.en">Inglês–Libras</option>
+                <option value="consultoria" data-i18n="form.svc.consult">Consultoria</option>
+                <option value="indeciso" data-i18n="form.svc.unsure">Ainda não sei</option>
               </select>
             </div>
             <div>
-              <label for="event-date">Data do evento ou prazo de entrega</label>
+              <label for="event-date" data-i18n="form.date">Data do evento ou prazo de entrega</label>
               <input type="text" id="event-date" name="event-date" autocomplete="off">
             </div>
             <div>
-              <label for="duration">Duração aproximada</label>
+              <label for="duration" data-i18n="form.duration">Duração aproximada</label>
               <select id="duration" name="duration">
-                <option value="">Selecionar</option>
-                <option>Até 1 hora</option>
-                <option>1 a 3 horas</option>
-                <option>Meio período</option>
-                <option>Dia inteiro</option>
-                <option>Vários dias</option>
+                <option value="" data-i18n="form.dur.placeholder">Selecionar</option>
+                <option value="1h" data-i18n="form.dur.h1">Até 1 hora</option>
+                <option value="1-3h" data-i18n="form.dur.h3">1 a 3 horas</option>
+                <option value="meio" data-i18n="form.dur.half">Meio período</option>
+                <option value="dia" data-i18n="form.dur.day">Dia inteiro</option>
+                <option value="varios" data-i18n="form.dur.multi">Vários dias</option>
               </select>
             </div>
             <div>
-              <label for="city">Cidade / UF (ou online)</label>
+              <label for="city" data-i18n="form.city">Cidade / UF (ou online)</label>
               <input type="text" id="city" name="city" autocomplete="address-level2">
             </div>
             <div class="form-span">
-              <label for="topic">Tema e público do evento</label>
+              <label for="topic" data-i18n="form.topic">Tema e público do evento</label>
               <input type="text" id="topic" name="topic">
             </div>
             <div class="form-span">
-              <label for="message">Mensagem <span class="gallery-note">(opcional)</span></label>
+              <label for="message"><span data-i18n="form.message">Mensagem</span> <span class="gallery-note" data-i18n="form.optional">(opcional)</span></label>
               <textarea id="message" name="message" rows="4"></textarea>
             </div>
           </div>
           <div class="check">
             <input type="checkbox" id="privacy" name="privacy" required>
-            <label for="privacy">Concordo com o uso dos meus dados para retorno deste contato, conforme a <a href="politica-de-privacidade.html">Política de Privacidade</a>.</label>
+            <label for="privacy"><span data-i18n="form.privacy">Concordo com o uso dos meus dados para retorno deste contato, conforme a</span> <a data-lang-href="politica-de-privacidade.html" href="politica-de-privacidade.html" data-i18n="form.privacy.link">Política de Privacidade</a>.</label>
           </div>
-          <button type="submit" class="btn btn-primary">Enviar pedido de orçamento</button>
-          <p class="form-note">O pedido abre no seu programa de e-mail, endereçado a librasinclus@gmail.com. Envie a mensagem para concluir o contato.</p>
+          <button type="submit" class="btn btn-primary" data-i18n="form.submit">Enviar pedido de orçamento</button>
+          <p class="form-note" data-i18n="form.note">O pedido abre no seu programa de e-mail, endereçado a librasinclus@gmail.com. Envie a mensagem para concluir o contato.</p>
         </form>
       </div>
     </section>
 
     <section id="faq">
       <div class="container reveal">
-        <h2 class="section-title">Perguntas frequentes</h2>
+        <h2 class="section-title" data-i18n="faq.title">Perguntas frequentes</h2>
         <div class="faq">
           <details>
-            <summary>Com quanto tempo de antecedência devo contratar?</summary>
-            <p>Quanto antes, melhor, porque a preparação do conteúdo e a montagem da equipe levam tempo. Para demandas urgentes, entre em contato pelo WhatsApp para avaliarmos a disponibilidade.</p>
+            <summary data-i18n="faq.1.q">Com quanto tempo de antecedência devo contratar?</summary>
+            <p data-i18n="faq.1.a">Quanto antes, melhor, porque a preparação do conteúdo e a montagem da equipe levam tempo. Para demandas urgentes, entre em contato pelo WhatsApp para avaliarmos a disponibilidade.</p>
           </details>
           <details>
-            <summary>Por que um evento longo precisa de mais de um intérprete?</summary>
-            <p>Interpretar em Libras exige esforço físico e cognitivo. Em atividades longas, os intérpretes se revezam para manter a precisão do sinal.</p>
+            <summary data-i18n="faq.2.q">Por que um evento longo precisa de mais de um intérprete?</summary>
+            <p data-i18n="faq.2.a">Interpretar em Libras exige esforço físico e cognitivo. Em atividades longas, os intérpretes se revezam para manter a precisão do sinal.</p>
           </details>
           <details>
-            <summary>O que preciso enviar antes do evento?</summary>
-            <p>Tema, programação, roteiro ou apresentação, nomes de palestrantes e termos técnicos, além de plataforma e data. Esse material permite a preparação antes da atuação.</p>
+            <summary data-i18n="faq.3.q">O que preciso enviar antes do evento?</summary>
+            <p data-i18n="faq.3.a">Tema, programação, roteiro ou apresentação, nomes de palestrantes e termos técnicos, além de plataforma e data. Esse material permite a preparação antes da atuação.</p>
           </details>
           <details>
-            <summary>Qual a diferença entre interpretação e tradução?</summary>
-            <p>Interpretação acontece ao vivo, em tempo real. Tradução trabalha com conteúdo já produzido — vídeo, áudio ou texto — e inclui pesquisa, gravação e revisão da janela de Libras.</p>
+            <summary data-i18n="faq.4.q">Qual a diferença entre interpretação e tradução?</summary>
+            <p data-i18n="faq.4.a">Interpretação acontece ao vivo, em tempo real. Tradução trabalha com conteúdo já produzido — vídeo, áudio ou texto — e inclui pesquisa, gravação e revisão da janela de Libras.</p>
           </details>
           <details>
-            <summary>Como funciona a interpretação remota?</summary>
-            <p>A atuação é feita de estúdio ou de um ponto de transmissão, em lives, webinars e reuniões online. Há teste de conexão antes do evento para checar imagem e áudio.</p>
+            <summary data-i18n="faq.5.q">Como funciona a interpretação remota?</summary>
+            <p data-i18n="faq.5.a">A atuação é feita de estúdio ou de um ponto de transmissão, em lives, webinars e reuniões online. Há teste de conexão antes do evento para checar imagem e áudio.</p>
           </details>
           <details>
-            <summary>Como é calculado o valor?</summary>
-            <p>Depende do formato, da duração, do tema, do número de profissionais e do local. O orçamento é enviado depois do briefing.</p>
+            <summary data-i18n="faq.6.q">Como é calculado o valor?</summary>
+            <p data-i18n="faq.6.a">Depende do formato, da duração, do tema, do número de profissionais e do local. O orçamento é enviado depois do briefing.</p>
           </details>
           <details>
-            <summary>Vocês atendem fora de São Paulo?</summary>
-            <p>Sim. O atendimento é presencial ou remoto, em todo o Brasil. Quando há deslocamento, ele entra no orçamento.</p>
+            <summary data-i18n="faq.7.q">Vocês atendem fora de São Paulo?</summary>
+            <p data-i18n="faq.7.a">Sim. O atendimento é presencial ou remoto, em todo o Brasil. Quando há deslocamento, ele entra no orçamento.</p>
           </details>
           <details>
-            <summary>Vocês fornecem documentação para contratação pública?</summary>
-            <p>Sim. CNPJ, atestados de capacidade técnica e certificação são enviados sob solicitação. Veja a seção <a href="#documentos">Documentos para contratação</a>.</p>
+            <summary data-i18n="faq.8.q">Vocês fornecem documentação para contratação pública?</summary>
+            <p><span data-i18n="faq.8.a">Sim. CNPJ, atestados de capacidade técnica e certificação são enviados sob solicitação. Veja a seção</span> <a href="#documentos" data-i18n="faq.8.link">Documentos para contratação</a>.</p>
           </details>
           <details>
-            <summary>Quem é a responsável técnica?</summary>
-            <p>Noemi Provvidenti, com atuação desde 1995, certificação PROLIBRAS (2006) e pós-graduação em TILS (2026).</p>
+            <summary data-i18n="faq.9.q">Quem é a responsável técnica?</summary>
+            <p data-i18n="faq.9.a">Noemi Provvidenti, com atuação desde 1995, certificação PROLIBRAS (2006) e pós-graduação em TILS (2026).</p>
           </details>
         </div>
       </div>
@@ -467,15 +492,16 @@
   <footer class="site-footer" role="contentinfo">
     <div class="container">
       <p><strong>Inclusiva — Processos e Treinamentos</strong></p>
-      <p>Tradução e interpretação em Libras · São Paulo</p>
-      <p>WhatsApp: <a href="https://wa.me/5511979631676">+55 11 97963-1676</a> · E-mail: <a href="mailto:librasinclus@gmail.com">librasinclus@gmail.com</a></p>
-      <p><a href="https://www.linkedin.com/in/noemi-provvidenti/" target="_blank" rel="noopener noreferrer">LinkedIn da responsável técnica</a> · <a href="https://www.instagram.com/inclusiva_treinamento" target="_blank" rel="noopener noreferrer">Instagram @inclusiva_treinamento</a></p>
-      <p><a href="politica-de-privacidade.html">Política de Privacidade</a></p>
-      <p>&copy; <span id="year"></span> Inclusiva. Todos os direitos reservados.</p>
+      <p><span data-i18n="footer.line">Tradução e interpretação em Libras</span> · São Paulo</p>
+      <p>WhatsApp: <a href="https://wa.me/5511979631676">+55 11 97963-1676</a> · <span data-i18n="footer.emailLabel">E-mail</span>: <a href="mailto:librasinclus@gmail.com">librasinclus@gmail.com</a></p>
+      <p><a href="https://www.linkedin.com/in/noemi-provvidenti/" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkedin">LinkedIn da responsável técnica</a> · <a href="https://www.instagram.com/inclusiva_treinamento" target="_blank" rel="noopener noreferrer">Instagram @inclusiva_treinamento</a></p>
+      <p><a data-lang-href="politica-de-privacidade.html" href="politica-de-privacidade.html" data-i18n="footer.privacy">Política de Privacidade</a></p>
+      <p>&copy; <span id="year"></span> Inclusiva. <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
     </div>
   </footer>
 
-  <button type="button" class="back-to-top" aria-label="Voltar ao topo">↑</button>
+  <button type="button" class="back-to-top" data-i18n-aria="back.top" aria-label="Voltar ao topo">↑</button>
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
